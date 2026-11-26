@@ -69,6 +69,18 @@
     .ep-fade-in {
       animation: epFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    @keyframes epMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ep-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: epMarquee 32s linear infinite;
+    }
+    .ep-marquee-wrap:hover .ep-marquee-track {
+      animation-play-state: paused;
+    }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -84,7 +96,7 @@
       background: rgba(79, 70, 229, 0.5);
     }
     @media print {
-      header, footer, #study-mode-banner, #back-to-top-btn, #search-modal, #reading-progress-wrap {
+      header, footer, #study-mode-banner, #notice-ticker, #back-to-top-btn, #search-modal, #reading-progress-wrap {
         display: none !important;
       }
     }
@@ -205,6 +217,26 @@
     </div>
   </header>
 
+  <!-- RUNNING NOTICE TICKER (All Classes Notes Coming Soon) -->
+  <div id="notice-ticker" class="border-b border-indigo-200/70 bg-gradient-to-r from-indigo-50 via-blue-50/80 to-indigo-50 dark:border-indigo-900/60 dark:from-indigo-950/70 dark:via-slate-900 dark:to-indigo-950/70">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-3.5 py-2 sm:px-6 lg:px-8">
+      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-300"></span>
+        Notice
+      </span>
+      <div class="ep-marquee-wrap relative flex-1 overflow-hidden">
+        <div class="ep-marquee-track flex items-center gap-12 text-xs font-semibold text-slate-700 dark:text-indigo-100">
+          <span class="whitespace-nowrap">
+            📢 सभी कक्षाओं (Class 6, 7, 8, 9, 10, 11 &amp; 12) के संपूर्ण Chapter-wise Notes, Objective MCQs, Subjective Q&amp;A और PDF बहुत जल्द (Coming Soon) अपलोड किए जा रहे हैं • Class 9 Mathematics (BSEB सभी 15 अध्याय + 205-पेज PDF बुक + 50 HOTS) अभी लाइव है • रोज़ाना नए नोट्स के लिए जुड़े रहें!
+          </span>
+          <span class="whitespace-nowrap" aria-hidden="true">
+            📢 सभी कक्षाओं (Class 6, 7, 8, 9, 10, 11 &amp; 12) के संपूर्ण Chapter-wise Notes, Objective MCQs, Subjective Q&amp;A और PDF बहुत जल्द (Coming Soon) अपलोड किए जा रहे हैं • Class 9 Mathematics (BSEB सभी 15 अध्याय + 205-पेज PDF बुक + 50 HOTS) अभी लाइव है • रोज़ाना नए नोट्स के लिए जुड़े रहें!
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- STUDY MODE BANNER -->
   <div id="study-mode-banner" class="hidden border-b border-emerald-500/30 bg-emerald-600 px-4 py-2 text-center text-xs font-semibold text-white">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3">
@@ -298,5 +330,6 @@
 
   <!-- Native ES Module Runtime for GitHub Pages -->
   <script type="module" src="./public/exampulse-live.js"></script>
+  <script type="module" src="./public/founder-hero-layout.js"></script>
 </body>
 </html>
